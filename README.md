@@ -1,10 +1,26 @@
-# Employee Management System
+# 🚀 Employee Management System
 
-This is a backend application built using **Spring Boot**, **Spring Data JPA**, and **MySQL** to manage employees, departments, and manager relationships.
+A Backend REST API application built using **Spring Boot**, **Spring Data JPA**, and **MySQL** to manage Employees, Departments, and Manager relationships.
+
+This project demonstrates real-world backend development concepts including layered architecture, DTO projections, business rules, and relational mappings.
 
 ---
 
-## 🚀 Technologies Used
+## 📌 Project Overview
+
+The Employee Management System allows:
+
+- Creating employees
+- Managing departments
+- Assigning managers
+- Viewing employee details with department and manager name
+- Handling manager deletion logic properly
+
+When a manager is deleted, all subordinates' manager fields are automatically set to NULL (Business Rule Implementation).
+
+---
+
+## 🛠 Technologies Used
 
 - Java 17
 - Spring Boot
@@ -12,25 +28,13 @@ This is a backend application built using **Spring Boot**, **Spring Data JPA**, 
 - Hibernate
 - MySQL
 - Maven
-
----
-
-## 📌 Features
-
-- Create Employee
-- Get All Employees
-- Get Employee by ID
-- Delete Employee
-- Manage Department relationships
-- Assign Manager to Employee
-- Fetch employee details with Department and Manager name using DTO projection
-- Business rule: When deleting a manager, subordinates' manager is set to NULL
+- REST APIs
 
 ---
 
 ## 🏗 Project Architecture
 
-The project follows layered architecture:
+This project follows **Layered Architecture**:
 
 Client  
 → Controller  
@@ -38,15 +42,67 @@ Client
 → Repository  
 → Database  
 
-- **Controller**: Handles REST APIs  
-- **Service**: Contains business logic  
-- **Repository**: Database operations  
-- **Entity**: Database models  
-- **DTO**: Custom response object  
+### Layers Explained:
+
+- **Controller Layer** → Handles HTTP requests & responses
+- **Service Layer** → Contains business logic
+- **Repository Layer** → Handles database operations using JPA
+- **Entity Layer** → Database models
+- **DTO Layer** → Custom response projection
 
 ---
 
-## ⚙️ How to Run the Project
+## 📂 Project Structure
 
-### 1️⃣ Clone the Repository
 
+---
+
+## 📌 Features
+
+- ✅ Create Employee
+- ✅ Get All Employees
+- ✅ Get Employee By ID
+- ✅ Delete Employee
+- ✅ Assign Manager
+- ✅ Department Relationship Mapping
+- ✅ Custom DTO Projection
+- ✅ Business Rule: Manager delete handling
+- ✅ RESTful API structure
+
+---
+
+## 🔗 API Endpoints
+
+### Create Employee
+
+### Get All Employees
+
+### Get Employee By ID
+
+### Delete Employee
+
+### Get Employee Details (Department + Manager Name)
+
+---
+
+## 📄 Sample API Response
+
+```json
+[
+  {
+    "id": 1,
+    "firstName": "Amit",
+    "lastName": "Kumar",
+    "email": "amit@gmail.com",
+    "departmentName": "IT",
+    "managerName": null
+  },
+  {
+    "id": 2,
+    "firstName": "Rahul",
+    "lastName": "Sharma",
+    "email": "rahul@gmail.com",
+    "departmentName": "IT",
+    "managerName": "Amit Kumar"
+  }
+]
